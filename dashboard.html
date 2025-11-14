@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="api.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-200 p-10">
+
+<h1 class="text-3xl font-bold mb-4">Dashboard</h1>
+
+<div id="userBox" class="bg-white p-6 rounded-xl shadow-md w-96"></div>
+
+<script>
+(async () => {
+    try {
+        const user = await getUserData();
+
+        $("#userBox").html(`
+            <p><b>Name:</b> ${user.name}</p>
+            <p><b>Email:</b> ${user.email}</p>
+        `);
+    } catch (e) {
+        alert("Not logged in!");
+        window.location = "index.html";
+    }
+})();
+</script>
+
+</body>
+</html>

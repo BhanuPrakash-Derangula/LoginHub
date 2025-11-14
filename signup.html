@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Signup</title>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <script src="api.js"></script>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+
+<div class="bg-white p-8 rounded-2xl shadow-lg w-96">
+    <h2 class="text-2xl font-bold mb-6 text-center">Signup</h2>
+
+    <input id="name" type="text" placeholder="Full Name"
+        class="w-full p-3 mb-4 border rounded-lg">
+
+    <input id="email" type="email" placeholder="Email"
+        class="w-full p-3 mb-4 border rounded-lg">
+
+    <input id="password" type="password" placeholder="Password"
+        class="w-full p-3 mb-4 border rounded-lg">
+
+    <button id="signupBtn"
+        class="w-full bg-green-600 text-white p-3 rounded-lg">Create Account</button>
+
+</div>
+
+<script>
+$("#signupBtn").click(async () => {
+    const userData = {
+        name: $("#name").val(),
+        email: $("#email").val(),
+        password: $("#password").val()
+    };
+
+    try {
+        const res = await signupUser(userData);
+
+        if (res.success) {
+            alert("Signup successful!");
+            window.location = "index.html";
+        } else {
+            alert("Signup failed!");
+        }
+
+    } catch (error) {
+        alert("Server error!");
+    }
+});
+</script>
+
+</body>
+</html>
